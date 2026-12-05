@@ -68,16 +68,17 @@ the whole design is arranged around.
 
 ## The three building blocks
 
-Tegara invents no new blockchain rules of its own. It combines three pieces that exist or
-are formally proposed for Dash.
+Tegara invents no new blockchain rules of its own. It combines three pieces that are part
+of Dash.
 
 - A multi-party payout mechanism (DIP-0026, merged into Dash Core) lets one masternode
   pay its reward to several destinations at once. The small group of direct participants,
   two to eight people, is paid straight from the blockchain with no intermediary.
-- A proposed collateral-sharing covenant (the open proposal dashpay/dips#187) lets those
-  participants jointly back one node's collateral under blockchain-enforced conditions,
-  including each member's unilateral exit, instead of trusting each other or a
-  coordinator. This proposal is not yet part of the public network.
+- A collateral-sharing covenant (DIP-0035, from dashpay/dips#187, part of the v24 upgrade)
+  lets those participants jointly back one node's collateral under blockchain-enforced
+  conditions, including each member's unilateral exit, instead of trusting each other or a
+  coordinator. On December 4, 2026 it was active on testnet, and its mainnet activation was
+  not checked.
 - Dash Platform carries the accounting, the member records, and the pool's completion
   receipt.
 
@@ -287,9 +288,9 @@ review actually did and where it kept pointing.
 
 ## What it cannot do yet
 
-- The collateral-sharing covenant is not part of the public Dash network. It is an open
-  proposal, demonstrated on a private test build, with no activation date. The standing
-  rule is no real member principal until the rule activates publicly.
+- Tegara has not used the collateral-sharing covenant on a public network. Its own runs
+  with it are on a private test network, although the rule is now active on testnet. The
+  standing rule is no real member funds before the rule is active on mainnet.
 - The first product scope is the direct tier only, two to eight members per pool. The
   entry amount is therefore high. The proposal's minimum for one share is 100 DASH and it
   admits at most eight shares, and the head build's registration interface applied
@@ -338,9 +339,8 @@ the two members in the same signed step that moves the recorded share, across un
 keys. This is the largest open design item on the accounting side and has its own
 clean-room design track.
 
-**Public-network activation.** The whole principal side waits on the collateral covenant
-activating in a public Dash upgrade. Until then the reference keeps the method concrete,
-including for reviewers of the proposal itself.
+**Mainnet activation.** The whole principal side waits on the collateral covenant being
+active on mainnet. Until then the reference keeps the method concrete.
 
 **A proven relay.** In the prototype, reward observations cross from the test blockchain
 to the accounting layer through a trusted relay. Production collapses the two onto one

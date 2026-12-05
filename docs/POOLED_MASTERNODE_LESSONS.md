@@ -191,12 +191,14 @@ by the system reward-shares route on the version we tested.
 DISCOVERY COMPLETENESS OVER A SPARSE EPOCH HISTORY is open in our code as of today, and the
 contract for it is in review rather than settled.
 
-## 9. Upstream, as of this writing
+## 9. Upstream, as of December 4, 2026
 
 The decentralized masternode shares work merged into Dash Core's development branch on 2026-09-18.
-It is not in a released version and activation is gated behind the next hard fork. We plan to build
-on it. Its final commits change a shared-signing result format in a way that affects older local
-exercise scripts on upgrade, which is worth knowing before you pin to it.
+It is specified as Dash Improvement Proposal 35 (DIP-0035) and ships in Dash Core v24.0.0 (released
+2026-11-05) as part of the v24 hard fork. The fork is active on testnet, and its mainnet deployment
+started on November 9, 2026. We plan to build on it. Its final commits change a shared-signing
+result format in a way that affects older local exercise scripts on upgrade, which is worth knowing
+before you pin to it.
 
 ## 10. What we would do differently
 

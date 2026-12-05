@@ -5,18 +5,18 @@ funders pool toward a masternode's collateral with their own keys, coordinate th
 Platform, and no party ever holds anyone else's funds.
 
 Tegara is a research prototype that touches no real funds. Its Platform side runs on Dash's public
-testnet, and its Layer 1 side runs on the Dash Core v24.0.0-rc.1 release candidate in a local test
+testnet, and its Layer 1 side runs on the Dash Core v24.0.0-rc.3 release candidate in a local test
 network. It is published so the non-custodial pooling design space stays open and reproducible for the
 Dash ecosystem.
 
 ## The design in one paragraph
 
 Layer 1 (the Dash payment chain) holds principal custody. The fully trustless form depends on shared
-masternodes, proposed in dashpay/dips#187 and implemented in Dash Core by dashpay/dash#7437 (merged
-2026-09-18, part of the v24 upgrade), under which two to eight participants fund a masternode's
-collateral as co-owners with per-participant refund destinations, and on DIP-0026 (Dash Improvement
-Proposal 26, multi-party reward payouts, merged). Layer 2 (Dash
-Platform) holds everything that is accounting rather than custody, which includes the pool
+masternodes, specified in Dash Improvement Proposal 35 (DIP-0035, dashpay/dips#187, merged 2026-11-17)
+and implemented in Dash Core by dashpay/dash#7437 (merged 2026-09-18, part of the v24 upgrade), under
+which two to eight participants fund a masternode's collateral as co-owners with per-participant
+refund destinations, and on DIP-0026 (Dash Improvement Proposal 26, multi-party reward payouts,
+merged). Layer 2 (Dash Platform) holds everything that is accounting rather than custody, which includes the pool
 ledger, member shares, reward distribution, member churn, governance preferences, and the
 immutable completion receipts. The split is deliberate. A failure or outage in the accounting
 layer must never be able to strand principal, and every trust assumption is written down where it
@@ -42,11 +42,13 @@ lives.
 
 ## What it does not establish
 
-- The trustless Layer 1 custody construction is not active on any public Dash network today. Shared
-  masternodes are merged into Dash Core and ship in the v24.0.0-rc.1 release candidate, but the v24
-  upgrade has not activated on testnet or mainnet (as of September 30, 2026). Tegara builds on them
-  rather than substituting a weaker custody construction, because a traditional multisig with
-  pre-signed refunds is unsound on Dash (first-party transaction malleability, no SegWit).
+- The trustless Layer 1 custody construction has not held real funds. Shared masternodes ship in
+  Dash Core v24.0.0 (released 2026-11-05) and later. As of December 4, 2026 the v24 upgrade is
+  active on testnet, and its mainnet deployment started on November 9, 2026. Whether it has
+  activated on mainnet was not checked for this update, and Tegara's own Layer 1 runs so far are on
+  a local test network. Tegara builds on shared masternodes rather than substituting a weaker
+  custody construction, because a traditional multisig with pre-signed refunds is unsound on Dash
+  (first-party transaction malleability, no SegWit).
 - The receipts and ledgers prove what the operator recorded, immutably and uniquely. They do not
   by themselves prove what happened on Layer 1. Each document type's comments state exactly what
   is and is not attested.

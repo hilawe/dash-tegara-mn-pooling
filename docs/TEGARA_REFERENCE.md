@@ -39,9 +39,10 @@ qualifications that review added are carried in the text below and gathered in s
 Read this before the claims. Tegara is a reference implementation and a set of live
 prototypes, not a deployed product, and two things about its foundation shape every claim
 that follows. First, its principal-safety construction depends on the shared-collateral
-covenant of dashpay/dips#187, which is an unmerged draft, and on the version 24 Dash hard
-fork that would carry it, which is unscheduled. Tegara adds no new consensus rule of its
-own, but it cannot run on today's released consensus rules either. Second, the Layer 1 and
+covenant of dashpay/dips#187 (merged on 2026-11-17 as DIP-0035) and on the version 24 Dash
+hard fork that carries it. That fork shipped in Dash Core v24.0.0 and on December 4, 2026 was
+active on testnet, with mainnet activation not checked. Tegara adds no new consensus rule of
+its own, and its principal side works only where that fork is active. Second, the Layer 1 and
 Layer 2 halves were exercised on two separate chains connected by a trusted relay (section
 5), not as one integrated system. With those two facts in hand, the rest of the document is
 accurate about what was built and proven.
@@ -97,11 +98,11 @@ alone, and the designs were compared only after being committed. The comparison 
 on quorum-governed collateral requiring a consensus fork, which competes with the covenant
 approach that #187 already specifies, so the fork path was retired and the settled direction
 became implementation of DIP-0026 plus #187 plus Platform. Tegara therefore proposes no new
-Dash Improvement Proposal, but that creates a dependency worth naming. #187 is an unmerged
-draft and its v24 activation is unscheduled, so "no new consensus rules" describes Tegara's
-own scope, not a claim that it runs on released consensus code. Two explored-but-not-pursued DIP
-drafts are kept under `tegara/dip/` for the record. The full status of the clean-room
-exercise is in `docs/CLEANROOM_STATUS.md`.
+Dash Improvement Proposal, but that creates a dependency worth naming. #187 merged on
+2026-11-17 as DIP-0035 and activates with v24, so "no new consensus rules" describes Tegara's
+own scope, and its principal side still depends on v24 being active on the network it uses.
+Two explored-but-not-pursued DIP drafts are kept under `tegara/dip/` for the record. The full
+status of the clean-room exercise is in `docs/CLEANROOM_STATUS.md`.
 
 ## 4. What was built, layer by layer
 
@@ -317,8 +318,9 @@ layers and had to be reached directly.
 The five most consequential are the ones a newcomer's trust assessment turns on, so they come
 first:
 
-- CONSENSUS DEPENDENCY. Tegara's principal safety depends on the unmerged #187 covenant and the
-  unscheduled v24 hard fork. It cannot run on today's released consensus rules.
+- CONSENSUS DEPENDENCY. Tegara's principal safety depends on the #187 covenant (DIP-0035) and the
+  v24 hard fork that carries it. On December 4, 2026 that fork was active on testnet, and mainnet
+  activation was not checked.
 - TRUSTED RELAY. The L1 and L2 halves were joined by a trusted JSON observation and a mirrored
   UTXO across two chains, with no trustless cross-chain verification. Only the production-path
   shape was demonstrated.

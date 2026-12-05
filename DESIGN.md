@@ -4,8 +4,8 @@
 
 Tegara is an IMPLEMENTATION of a non-custodial CrowdNode-like system built on the primitives that
 already exist or are already in flight: DIP-0026 (merged), the shared-collateral covenant proposal
-dashpay/dips#187 (open, Draft), and Dash Platform (Layer 2). It is NOT a source of new consensus
-proposals. Earlier turns drifted into drafting new DIPs (a quorum-governed collateral design, a Platform
+dashpay/dips#187 (merged 2026-11-17 as DIP-0035), and Dash Platform (Layer 2). It is NOT a source of
+new consensus proposals. Earlier turns drifted into drafting new DIPs (a quorum-governed collateral design, a Platform
 reward-binding companion); those are retired to "explored, not pursued" (see the end of this document).
 The reason for the pivot: #187 is the maintainer's own trustless covenant for shared collateral, and
 building the product on top of it is both the soundest and the most aligned path. The malleability finding (reproduced live) is exactly the evidence #187's own Motivation cites for why a covenant is needed, so the work
@@ -95,13 +95,14 @@ carry a named trust point. Full analysis: `docs/RETAIL_PRINCIPAL_SPLIT.md`.
 - Buildable today, no fork: the entire Layer 2 layer (the Platform data contract for the pool ledger and
   membership, the reward credit-rail, the funder client with its signed-action interface), plus a
   regtest harness.
-- Fork-gated (the v24 upgrade, which carries DIP-0026 and #187, and is not yet scheduled on mainnet):
+- Fork-gated (the v24 upgrade, which carries DIP-0026 and #187, ships in Dash Core v24.0.0, is active
+  on testnet, and started its mainnet deployment on November 9, 2026):
   #187's covenant custody. Prototyped on the fork in the container (Track B, complete and reviewed
   2026-07-10) and wired to the Layer 2 side (Track C, same day).
 - Superseded 2026-07-10 (recorded so it is not revived): the earlier idea of a small-multisig custody
   stand-in for the prototype. The malleability finding shows the multisig-plus-pre-signed-refunds path is unsound on Dash,
   and the real covenant now runs on the fork, so no multisig custody exists anywhere in Tegara. Before
-  v24 activates on a public network the answer is "no real principal", never "weaker custody".
+  v24 is active on mainnet the answer is "no real principal", never "weaker custody".
 
 ## What Tegara is deliberately NOT doing
 

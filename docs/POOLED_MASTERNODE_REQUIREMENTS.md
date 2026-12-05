@@ -90,9 +90,11 @@ if the design is careless, which is why the trust invariant above restricts it t
 keeps principal on the first layer.
 
 The decentralized masternode shares work merged into Dash Core's development branch on
-2026-09-18. It is not in a released version yet and its activation is gated behind the next hard
-fork, so treat it as a primitive arriving rather than one you can deploy against today. We expect
-to build on it and would rather compare notes than duplicate the integration work.
+2026-09-18, is specified as Dash Improvement Proposal 35 (DIP-0035), and ships in Dash Core v24.0.0
+(released 2026-11-05) as part of the v24 hard fork. As of December 4, 2026 the fork is active on
+testnet and its mainnet deployment started on November 9, 2026, so confirm its status on the network
+you target before deploying against it. We expect to build on it and would rather compare notes
+than duplicate the integration work.
 
 ## Governance participation
 
